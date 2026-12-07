@@ -1,7 +1,8 @@
 import { Head, Link } from '@inertiajs/react';
 import BookingStatusBadge from '@/components/booking-status-badge';
 import { Button } from '@/components/ui/button';
-import { formatDate, formatPrice, pluralize } from '@/lib/format';
+import { formatDate, formatPrice } from '@/lib/format';
+import { t, tc } from '@/lib/i18n';
 import { home } from '@/routes';
 import { show } from '@/routes/bookings';
 import type { Booking } from '@/types';
@@ -15,25 +16,25 @@ export default function MyBookings({ bookings }: { bookings: Booking[] }) {
 
     return (
         <>
-            <Head title="My bookings" />
+            <Head title={t('My bookings')} />
 
             <h1 className="mb-8 text-2xl font-semibold tracking-tight">
-                My bookings
+                {t('My bookings')}
             </h1>
 
             {bookings.length === 0 && (
                 <div className="rounded-xl border border-dashed p-10 text-center">
                     <p className="mb-4 text-muted-foreground">
-                        You have no booking yet.
+                        {t('You have no booking yet.')}
                     </p>
                     <Button asChild>
-                        <Link href={home()}>Find a hotel</Link>
+                        <Link href={home()}>{t('Find a hotel')}</Link>
                     </Button>
                 </div>
             )}
 
-            <BookingList title="Upcoming" bookings={upcoming} />
-            <BookingList title="Past stays" bookings={past} />
+            <BookingList title={t('Upcoming')} bookings={upcoming} />
+            <BookingList title={t('Past stays')} bookings={past} />
         </>
     );
 }
@@ -69,7 +70,12 @@ function BookingList({
                                 <p className="text-sm text-muted-foreground">
                                     {formatDate(booking.check_in)} &rarr;{' '}
                                     {formatDate(booking.check_out)} (
-                                    {pluralize(booking.nights, 'night')})
+                                    {tc(
+                                        booking.nights,
+                                        ':count night',
+                                        ':count nights',
+                                    )}
+                                    )
                                 </p>
                             </div>
                             <div className="flex items-center gap-4">

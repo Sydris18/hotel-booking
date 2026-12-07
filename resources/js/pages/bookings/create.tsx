@@ -5,7 +5,8 @@ import { Alert, AlertDescription } from '@/components/ui/alert';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
-import { formatDate, formatPrice, pluralize } from '@/lib/format';
+import { formatDate, formatPrice } from '@/lib/format';
+import { t, tc } from '@/lib/i18n';
 import { store } from '@/routes/bookings';
 import { show } from '@/routes/hotels';
 import type { Hotel, Search } from '@/types';
@@ -37,7 +38,7 @@ export default function CreateBooking({
 
     return (
         <>
-            <Head title="Confirm your booking" />
+            <Head title={t('Confirm your booking')} />
 
             <Link
                 href={show(hotel.slug, {
@@ -50,11 +51,11 @@ export default function CreateBooking({
                 className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
             >
                 <ArrowLeft className="size-4" />
-                Back to {hotel.name}
+                {t('Back to :hotel', { hotel: hotel.name })}
             </Link>
 
             <h1 className="mb-8 text-2xl font-semibold tracking-tight">
-                Confirm your booking
+                {t('Confirm your booking')}
             </h1>
 
             <div className="grid gap-8 lg:grid-cols-[1fr_22rem]">
@@ -89,7 +90,9 @@ export default function CreateBooking({
                                 <Alert variant="destructive">
                                     <AlertDescription>
                                         {errors.room_type_id ??
-                                            'This room is no longer available for these dates. Please pick other dates.'}
+                                            t(
+                                                'This room is no longer available for these dates. Please pick other dates.',
+                                            )}
                                     </AlertDescription>
                                 </Alert>
                             )}
@@ -107,15 +110,20 @@ export default function CreateBooking({
                             )}
 
                             <div>
-                                <h2 className="font-medium">Guest details</h2>
+                                <h2 className="font-medium">
+                                    {t('Guest details')}
+                                </h2>
                                 <p className="text-sm text-muted-foreground">
-                                    The confirmation will be sent to this email
-                                    address.
+                                    {t(
+                                        'The confirmation will be sent to this email address.',
+                                    )}
                                 </p>
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="guest_name">Full name</Label>
+                                <Label htmlFor="guest_name">
+                                    {t('Full name')}
+                                </Label>
                                 <Input
                                     id="guest_name"
                                     name="guest_name"
@@ -127,7 +135,9 @@ export default function CreateBooking({
                             </div>
 
                             <div className="grid gap-2">
-                                <Label htmlFor="guest_email">Email</Label>
+                                <Label htmlFor="guest_email">
+                                    {t('Email')}
+                                </Label>
                                 <Input
                                     id="guest_email"
                                     name="guest_email"
@@ -146,10 +156,13 @@ export default function CreateBooking({
                                     processing || !available || tooManyGuests
                                 }
                             >
-                                Confirm and book &middot; {formatPrice(total)}
+                                {t('Confirm and book')} &middot;{' '}
+                                {formatPrice(total)}
                             </Button>
                             <p className="text-center text-xs text-muted-foreground">
-                                Free cancellation until the day before arrival.
+                                {t(
+                                    'Free cancellation until the day before arrival.',
+                                )}
                             </p>
                         </>
                     )}
@@ -166,20 +179,26 @@ export default function CreateBooking({
                     </div>
 
                     <dl className="grid grid-cols-2 gap-y-2 text-sm">
-                        <dt className="text-muted-foreground">Check-in</dt>
+                        <dt className="text-muted-foreground">
+                            {t('Check-in')}
+                        </dt>
                         <dd className="text-right">
                             {formatDate(search.check_in)}
                         </dd>
-                        <dt className="text-muted-foreground">Check-out</dt>
+                        <dt className="text-muted-foreground">
+                            {t('Check-out')}
+                        </dt>
                         <dd className="text-right">
                             {formatDate(search.check_out)}
                         </dd>
-                        <dt className="text-muted-foreground">Guests</dt>
+                        <dt className="text-muted-foreground">{t('Guests')}</dt>
                         <dd className="text-right">
                             {search.guests}
                             {tooManyGuests && (
                                 <span className="block text-xs text-destructive">
-                                    max {roomType.capacity} for this room
+                                    {t('max :count for this room', {
+                                        count: roomType.capacity,
+                                    })}
                                 </span>
                             )}
                         </dd>
@@ -192,11 +211,12 @@ export default function CreateBooking({
                                 className="flex justify-between"
                             >
                                 <span className="text-muted-foreground">
-                                    Night of{' '}
-                                    {formatDate(night.date, {
-                                        weekday: 'short',
-                                        day: 'numeric',
-                                        month: 'short',
+                                    {t('Night of :date', {
+                                        date: formatDate(night.date, {
+                                            weekday: 'short',
+                                            day: 'numeric',
+                                            month: 'short',
+                                        }),
                                     })}
                                 </span>
                                 <span>{formatPrice(night.price)}</span>
@@ -205,7 +225,11 @@ export default function CreateBooking({
                     </div>
 
                     <div className="flex justify-between border-t pt-4 font-semibold">
-                        <span>Total ({pluralize(prices.length, 'night')})</span>
+                        <span>
+                            {t('Total')} (
+                            {tc(prices.length, ':count night', ':count nights')}
+                            )
+                        </span>
                         <span>{formatPrice(total)}</span>
                     </div>
                 </aside>

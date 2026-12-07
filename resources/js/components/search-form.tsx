@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { addDays } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import type { Search } from '@/types';
 
 type Props = {
@@ -56,14 +57,14 @@ export default function SearchForm({ search, action, cities }: Props) {
         >
             {cities && (
                 <div className="grid gap-2">
-                    <Label htmlFor="city">Destination</Label>
+                    <Label htmlFor="city">{t('Destination')}</Label>
                     <select
                         id="city"
                         value={values.city ?? ''}
                         onChange={(e) => update('city', e.target.value || null)}
                         className="h-9 rounded-md border border-input bg-transparent px-3 text-sm shadow-xs"
                     >
-                        <option value="">All cities</option>
+                        <option value="">{t('All cities')}</option>
                         {cities.map((city) => (
                             <option key={city} value={city}>
                                 {city}
@@ -74,7 +75,7 @@ export default function SearchForm({ search, action, cities }: Props) {
             )}
 
             <div className="grid gap-2">
-                <Label htmlFor="check_in">Check-in</Label>
+                <Label htmlFor="check_in">{t('Check-in')}</Label>
                 <Input
                     id="check_in"
                     type="date"
@@ -86,7 +87,7 @@ export default function SearchForm({ search, action, cities }: Props) {
             </div>
 
             <div className="grid gap-2">
-                <Label htmlFor="check_out">Check-out</Label>
+                <Label htmlFor="check_out">{t('Check-out')}</Label>
                 <Input
                     id="check_out"
                     type="date"
@@ -98,7 +99,7 @@ export default function SearchForm({ search, action, cities }: Props) {
             </div>
 
             <div className="grid gap-2">
-                <Label htmlFor="guests">Guests</Label>
+                <Label htmlFor="guests">{t('Guests')}</Label>
                 <Input
                     id="guests"
                     type="number"
@@ -111,7 +112,7 @@ export default function SearchForm({ search, action, cities }: Props) {
             </div>
 
             <Button type="submit" className="w-full lg:w-auto">
-                Search
+                {t('Search')}
             </Button>
         </form>
     );

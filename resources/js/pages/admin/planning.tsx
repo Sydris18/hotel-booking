@@ -2,6 +2,7 @@ import { Head, Link, router } from '@inertiajs/react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { addDays, daysBetween, formatDate, parseDate } from '@/lib/format';
+import { t, tc } from '@/lib/i18n';
 import { cn } from '@/lib/utils';
 import { show } from '@/routes/bookings';
 import { planning } from '@/routes/admin';
@@ -53,12 +54,12 @@ export default function Planning({
 
     return (
         <>
-            <Head title="Planning" />
+            <Head title={t('Planning')} />
 
             <div className="flex flex-col gap-4 p-4">
                 <div className="flex flex-wrap items-center gap-2">
                     <select
-                        aria-label="Hotel"
+                        aria-label={t('Hotel')}
                         value={hotelId ?? ''}
                         onChange={(e) =>
                             visit({ hotel: Number(e.target.value) })
@@ -76,7 +77,7 @@ export default function Planning({
                         <Button
                             variant="outline"
                             size="icon"
-                            aria-label="Previous week"
+                            aria-label={t('Previous week')}
                             onClick={() => visit({ from: addDays(from, -7) })}
                         >
                             <ChevronLeft />
@@ -85,12 +86,12 @@ export default function Planning({
                             variant="outline"
                             onClick={() => visit({ from: today })}
                         >
-                            Today
+                            {t('Today')}
                         </Button>
                         <Button
                             variant="outline"
                             size="icon"
-                            aria-label="Next week"
+                            aria-label={t('Next week')}
                             onClick={() => visit({ from: addDays(from, 7) })}
                         >
                             <ChevronRight />
@@ -104,7 +105,7 @@ export default function Planning({
                         style={{ gridTemplateColumns }}
                     >
                         <div className="sticky left-0 z-10 border-b bg-background p-2 font-medium">
-                            Room
+                            {t('Room')}
                         </div>
                         {days.map((day) => {
                             const weekday = parseDate(day).getUTCDay();
@@ -178,7 +179,7 @@ export default function Planning({
 
                 {rooms.length === 0 && (
                     <p className="text-sm text-muted-foreground">
-                        This hotel has no room yet.
+                        {t('This hotel has no room yet.')}
                     </p>
                 )}
             </div>
@@ -205,7 +206,7 @@ function BookingBar({
     return (
         <Link
             href={show(booking.reference)}
-            title={`${booking.guest_name}, ${booking.guests} guest(s), ${booking.reference}`}
+            title={`${booking.guest_name}, ${tc(booking.guests, ':count guest', ':count guests')}, ${booking.reference}`}
             style={{ gridRow: row, gridColumn: `${start + 2} / ${end + 2}` }}
             className={cn(
                 'z-0 my-1.5 flex items-center truncate rounded-md bg-sky-600 px-2 font-medium text-white hover:bg-sky-700',

@@ -11,6 +11,7 @@ Guests search for a room by dates and number of guests, see the price of each ni
 - Booking with automatic room assignment and an email confirmation sent through the queue
 - Guest area to view and cancel upcoming bookings
 - Back office for the front desk: dashboard (arrivals, departures, occupancy, revenue), searchable booking list and a 14-day room planning
+- French and English interface, French by default
 
 ## Stack
 
@@ -55,7 +56,7 @@ composer ci:check   # lint, types, static analysis and tests, as in CI
 
 ## How availability works
 
-Customers book a room type ("Sea View Double"), not a specific room. A booking is always attached to a physical room, picked when the booking is created.
+Customers book a room type ("Double Vue Mer"), not a specific room. A booking is always attached to a physical room, picked when the booking is created.
 
 A stay covers nights, not days: arriving on the 10th and leaving on the 12th means the nights of the 10th and 11th. Two bookings overlap when
 
@@ -80,6 +81,15 @@ To avoid selling the same room twice when two people book at the same moment, `C
 | `tests`                          | Pest tests                                                     |
 
 Prices are stored in cents as integers. Each booking keeps the price of every night in `booking_nights`, so later rate changes never alter an existing booking.
+
+## Translations
+
+The interface is available in French (default) and English. Laravel's JSON translations are the single source: the keys are the English strings and `lang/fr.json` holds the French text. A key missing from a file is shown as is, so the app never needs English entries.
+
+- `SetLocale` reads the language picked by the visitor from the session, `/locale/{locale}` changes it.
+- `HandleInertiaRequests` shares the current locale and its translations with React, as a `once` prop so they are sent on the first visit only.
+- On the React side, `t()` and `tc()` in `resources/js/lib/i18n.ts` work like Laravel's `__()` and `trans_choice()`. Dates and prices are formatted with `Intl` in the current locale.
+- Validation messages come from [laravel-lang](https://laravel-lang.com), the booking confirmation email is sent in the language used when booking.
 
 ## Ideas for later
 

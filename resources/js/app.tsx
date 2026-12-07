@@ -6,6 +6,7 @@ import AppLayout from '@/layouts/app-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import PublicLayout from '@/layouts/public-layout';
 import SettingsLayout from '@/layouts/settings/layout';
+import { setupI18n } from '@/lib/i18n';
 
 const appName = import.meta.env.VITE_APP_NAME || 'Hotel Booking';
 
@@ -26,7 +27,9 @@ void createInertiaApp({
         }
     },
     strictMode: true,
-    withApp(app) {
+    withApp(app, { page }) {
+        setupI18n(page.props.locale, page.props.translations);
+
         return (
             <TooltipProvider delayDuration={0}>
                 {app}

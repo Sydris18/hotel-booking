@@ -64,7 +64,7 @@ class BookingController extends Controller
             ],
         );
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => 'Your booking is confirmed.']);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Your booking is confirmed.')]);
 
         return to_route('bookings.show', $booking);
     }
@@ -86,7 +86,7 @@ class BookingController extends Controller
 
         $cancelBooking->handle($booking);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => "Booking {$booking->reference} has been cancelled."]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('Booking :reference has been cancelled.', ['reference' => $booking->reference])]);
 
         return back();
     }

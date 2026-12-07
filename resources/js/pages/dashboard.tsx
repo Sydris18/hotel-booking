@@ -1,5 +1,6 @@
 import { Head, Link } from '@inertiajs/react';
 import { formatDate, formatPrice } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { dashboard } from '@/routes';
 import { show } from '@/routes/bookings';
 import type { Booking } from '@/types';
@@ -19,34 +20,40 @@ type Props = {
 export default function Dashboard({ stats, upcomingArrivals }: Props) {
     return (
         <>
-            <Head title="Dashboard" />
+            <Head title={t('Dashboard')} />
 
             <div className="flex flex-1 flex-col gap-6 p-4">
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    <StatCard label="Arrivals today" value={stats.arrivals} />
                     <StatCard
-                        label="Departures today"
+                        label={t('Arrivals today')}
+                        value={stats.arrivals}
+                    />
+                    <StatCard
+                        label={t('Departures today')}
                         value={stats.departures}
                     />
                     <StatCard
-                        label="Occupancy tonight"
+                        label={t('Occupancy tonight')}
                         value={`${stats.occupancy}%`}
-                        hint={`${stats.occupied} of ${stats.rooms} rooms`}
+                        hint={t(':occupied of :rooms rooms', {
+                            occupied: stats.occupied,
+                            rooms: stats.rooms,
+                        })}
                     />
                     <StatCard
-                        label="Revenue, next 30 days"
+                        label={t('Revenue, next 30 days')}
                         value={formatPrice(stats.revenue_next_30_days)}
-                        hint="confirmed bookings only"
+                        hint={t('confirmed bookings only')}
                     />
                 </div>
 
                 <section className="rounded-xl border">
                     <h2 className="border-b px-4 py-3 font-medium">
-                        Arrivals in the next 7 days
+                        {t('Arrivals in the next 7 days')}
                     </h2>
                     {upcomingArrivals.length === 0 ? (
                         <p className="p-4 text-sm text-muted-foreground">
-                            No arrival planned.
+                            {t('No arrival planned.')}
                         </p>
                     ) : (
                         <div className="overflow-x-auto">
@@ -54,22 +61,22 @@ export default function Dashboard({ stats, upcomingArrivals }: Props) {
                                 <thead className="text-left text-muted-foreground">
                                     <tr className="border-b">
                                         <th className="px-4 py-2 font-medium">
-                                            Arrival
+                                            {t('Arrival')}
                                         </th>
                                         <th className="px-4 py-2 font-medium">
-                                            Guest
+                                            {t('Guest')}
                                         </th>
                                         <th className="px-4 py-2 font-medium">
-                                            Hotel
+                                            {t('Hotel')}
                                         </th>
                                         <th className="px-4 py-2 font-medium">
-                                            Room
+                                            {t('Room')}
                                         </th>
                                         <th className="px-4 py-2 font-medium">
-                                            Nights
+                                            {t('Nights')}
                                         </th>
                                         <th className="px-4 py-2 font-medium">
-                                            Reference
+                                            {t('Reference')}
                                         </th>
                                     </tr>
                                 </thead>

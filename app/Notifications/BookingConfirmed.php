@@ -28,13 +28,18 @@ class BookingConfirmed extends Notification implements ShouldQueue
         $booking = $this->booking->loadMissing('hotel', 'roomType');
 
         return (new MailMessage)
-            ->subject("Booking {$booking->reference} confirmed")
-            ->greeting("Hello {$booking->guest_name},")
-            ->line("Your stay at {$booking->hotel->name} is confirmed.")
-            ->line("Room: {$booking->roomType->name}")
-            ->line('Dates: '.$booking->check_in->format('D j M Y').' to '.$booking->check_out->format('D j M Y'))
-            ->line('Total: '.Number::currency($booking->total_price / 100, 'EUR', 'en'))
-            ->action('View my booking', route('bookings.show', $booking))
-            ->line('We look forward to welcoming you.');
+            ->subject(__('Booking :reference confirmed', ['reference' => $booking->reference]))
+            ->greeting(__('Hello :name,', ['name' => $booking->guest_name]))
+            ->line(__('Your stay at :hotel is confirmed.', ['hotel' => $booking->hotel->name]))
+            ->line(__('Room: :room', ['room' => $booking->roomType->name]))
+            ->line(__('Dates: :from to :to', [
+                'from' => $booking->check_in->translatedFormat('D j M Y'),
+                'to' => $booking->check_out->translatedFormat('D j M Y'),
+            ]))
+            ->line(__('Total: :amount', [
+                'amount' => Number::currency($booking->total_price / 100, 'EUR', app()->getLocale()),
+            ]))
+            ->action(__('View my booking'), route('bookings.show', $booking))
+            ->line(__('We look forward to welcoming you.'));
     }
 }
