@@ -22,7 +22,7 @@ Guests search for a room by dates and number of guests, see the price of each ni
 ## Getting started
 
 ```bash
-git clone https://github.com/<your-account>/hotel-booking.git
+git clone https://github.com/sydris18/hotel-booking.git
 cd hotel-booking
 composer install
 npm install
