@@ -41,10 +41,10 @@ The app runs on http://localhost:8000. `composer run dev` also starts Vite and t
 
 Demo accounts (password: `password`):
 
-| Role | Email |
-|---|---|
+| Role       | Email             |
+| ---------- | ----------------- |
 | Front desk | admin@example.com |
-| Guest | guest@example.com |
+| Guest      | guest@example.com |
 
 ## Tests
 
@@ -69,15 +69,15 @@ To avoid selling the same room twice when two people book at the same moment, `C
 
 ## Project structure
 
-| Path | Content |
-|---|---|
-| `app/Actions` | `CreateBooking`, `CancelBooking` |
-| `app/Services/Availability.php` | Free rooms and offers for a stay |
-| `app/Support` | `Stay` and `SearchCriteria` value objects |
-| `app/Models` | `Hotel`, `RoomType`, `Room`, `Rate`, `Booking`, `BookingNight` |
-| `app/Policies/BookingPolicy.php` | Who can view or cancel a booking |
-| `resources/js/pages` | Inertia pages (public site, guest area, back office) |
-| `tests` | Pest tests |
+| Path                             | Content                                                        |
+| -------------------------------- | -------------------------------------------------------------- |
+| `app/Actions`                    | `CreateBooking`, `CancelBooking`                               |
+| `app/Services/Availability.php`  | Free rooms and offers for a stay                               |
+| `app/Support`                    | `Stay` and `SearchCriteria` value objects                      |
+| `app/Models`                     | `Hotel`, `RoomType`, `Room`, `Rate`, `Booking`, `BookingNight` |
+| `app/Policies/BookingPolicy.php` | Who can view or cancel a booking                               |
+| `resources/js/pages`             | Inertia pages (public site, guest area, back office)           |
+| `tests`                          | Pest tests                                                     |
 
 Prices are stored in cents as integers. Each booking keeps the price of every night in `booking_nights`, so later rate changes never alter an existing booking.
 
