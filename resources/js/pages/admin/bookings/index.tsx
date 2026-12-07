@@ -5,6 +5,7 @@ import BookingStatusBadge from '@/components/booking-status-badge';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { formatDate, formatPrice } from '@/lib/format';
+import { t } from '@/lib/i18n';
 import { index } from '@/routes/admin/bookings';
 import { show } from '@/routes/bookings';
 import type { Booking, Paginated } from '@/types';
@@ -58,13 +59,13 @@ export default function AdminBookings({ bookings, hotels, filters }: Props) {
 
     return (
         <>
-            <Head title="Bookings" />
+            <Head title={t('Bookings')} />
 
             <div className="flex flex-col gap-4 p-4">
                 <form onSubmit={submit} className="flex flex-wrap gap-2">
                     <Input
                         type="search"
-                        placeholder="Reference, guest name or email"
+                        placeholder={t('Reference, guest name or email')}
                         value={values.search}
                         onChange={(e) =>
                             setValues({ ...values, search: e.target.value })
@@ -72,7 +73,7 @@ export default function AdminBookings({ bookings, hotels, filters }: Props) {
                         className="w-72"
                     />
                     <select
-                        aria-label="Hotel"
+                        aria-label={t('Hotel')}
                         value={values.hotel ?? ''}
                         onChange={(e) =>
                             change({
@@ -83,7 +84,7 @@ export default function AdminBookings({ bookings, hotels, filters }: Props) {
                         }
                         className={selectClass}
                     >
-                        <option value="">All hotels</option>
+                        <option value="">{t('All hotels')}</option>
                         {hotels.map((hotel) => (
                             <option key={hotel.id} value={hotel.id}>
                                 {hotel.name}
@@ -91,19 +92,19 @@ export default function AdminBookings({ bookings, hotels, filters }: Props) {
                         ))}
                     </select>
                     <select
-                        aria-label="Status"
+                        aria-label={t('Status')}
                         value={values.status ?? ''}
                         onChange={(e) =>
                             change({ status: e.target.value || null })
                         }
                         className={selectClass}
                     >
-                        <option value="">All statuses</option>
-                        <option value="confirmed">Confirmed</option>
-                        <option value="cancelled">Cancelled</option>
+                        <option value="">{t('All statuses')}</option>
+                        <option value="confirmed">{t('Confirmed')}</option>
+                        <option value="cancelled">{t('Cancelled')}</option>
                     </select>
                     <Button type="submit" variant="outline">
-                        Search
+                        {t('Search')}
                     </Button>
                 </form>
 
@@ -112,17 +113,25 @@ export default function AdminBookings({ bookings, hotels, filters }: Props) {
                         <thead className="text-left text-muted-foreground">
                             <tr className="border-b">
                                 <th className="px-4 py-2 font-medium">
-                                    Reference
-                                </th>
-                                <th className="px-4 py-2 font-medium">Guest</th>
-                                <th className="px-4 py-2 font-medium">Hotel</th>
-                                <th className="px-4 py-2 font-medium">Room</th>
-                                <th className="px-4 py-2 font-medium">Stay</th>
-                                <th className="px-4 py-2 text-right font-medium">
-                                    Total
+                                    {t('Reference')}
                                 </th>
                                 <th className="px-4 py-2 font-medium">
-                                    Status
+                                    {t('Guest')}
+                                </th>
+                                <th className="px-4 py-2 font-medium">
+                                    {t('Hotel')}
+                                </th>
+                                <th className="px-4 py-2 font-medium">
+                                    {t('Room')}
+                                </th>
+                                <th className="px-4 py-2 font-medium">
+                                    {t('Stay')}
+                                </th>
+                                <th className="px-4 py-2 text-right font-medium">
+                                    {t('Total')}
+                                </th>
+                                <th className="px-4 py-2 font-medium">
+                                    {t('Status')}
                                 </th>
                             </tr>
                         </thead>
@@ -181,7 +190,7 @@ export default function AdminBookings({ bookings, hotels, filters }: Props) {
                                         colSpan={7}
                                         className="px-4 py-8 text-center text-muted-foreground"
                                     >
-                                        No booking found.
+                                        {t('No booking found.')}
                                     </td>
                                 </tr>
                             )}
@@ -208,7 +217,11 @@ function Pagination({ meta }: { meta: Paginated<Booking>['meta'] }) {
     return (
         <nav className="flex flex-wrap items-center justify-between gap-2 text-sm">
             <p className="text-muted-foreground">
-                {meta.from}&ndash;{meta.to} of {meta.total}
+                {t(':from–:to of :total', {
+                    from: meta.from ?? 0,
+                    to: meta.to ?? 0,
+                    total: meta.total,
+                })}
             </p>
             <div className="flex flex-wrap gap-1">
                 {meta.links.map((link, i) =>

@@ -27,6 +27,20 @@ class StoreBookingRequest extends FormRequest
     }
 
     /**
+     * @return array<string, string>
+     */
+    public function attributes(): array
+    {
+        return [
+            'check_in' => __('check-in date'),
+            'check_out' => __('check-out date'),
+            'guests' => __('number of guests'),
+            'guest_name' => __('full name'),
+            'guest_email' => __('email address'),
+        ];
+    }
+
+    /**
      * @return array<int, callable(Validator): void>
      */
     public function after(): array
@@ -38,7 +52,7 @@ class StoreBookingRequest extends FormRequest
                 }
 
                 if ($this->stay()->nights() > SearchCriteria::MAX_NIGHTS) {
-                    $validator->errors()->add('check_out', 'A stay cannot exceed '.SearchCriteria::MAX_NIGHTS.' nights.');
+                    $validator->errors()->add('check_out', __('A stay cannot exceed :count nights.', ['count' => SearchCriteria::MAX_NIGHTS]));
                 }
             },
         ];

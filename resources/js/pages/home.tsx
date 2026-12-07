@@ -1,7 +1,8 @@
 import { Head, Link } from '@inertiajs/react';
 import { BedDouble, MapPin } from 'lucide-react';
 import SearchForm from '@/components/search-form';
-import { formatPrice, pluralize } from '@/lib/format';
+import { formatPrice } from '@/lib/format';
+import { t, tc } from '@/lib/i18n';
 import { home } from '@/routes';
 import { show } from '@/routes/hotels';
 import type { Hotel, Search } from '@/types';
@@ -21,16 +22,17 @@ export default function Home({ hotels, cities, search }: Props) {
 
     return (
         <>
-            <Head title="Find a hotel" />
+            <Head title={t('Find a hotel')} />
 
             <section className="mb-10 space-y-6">
                 <div className="max-w-2xl space-y-2">
                     <h1 className="text-3xl font-semibold tracking-tight">
-                        Find your next stay
+                        {t('Find your next stay')}
                     </h1>
                     <p className="text-muted-foreground">
-                        Pick your dates, compare room types and book in a couple
-                        of clicks.
+                        {t(
+                            'Pick your dates, compare room types and book in a couple of clicks.',
+                        )}
                     </p>
                 </div>
 
@@ -40,13 +42,13 @@ export default function Home({ hotels, cities, search }: Props) {
             <section>
                 <h2 className="mb-4 text-lg font-medium">
                     {search.city
-                        ? `Hotels in ${search.city}`
-                        : 'All our hotels'}
+                        ? t('Hotels in :city', { city: search.city })
+                        : t('All our hotels')}
                 </h2>
 
                 {hotels.length === 0 ? (
                     <p className="text-muted-foreground">
-                        No hotel matches your search.
+                        {t('No hotel matches your search.')}
                     </p>
                 ) : (
                     <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -72,20 +74,21 @@ export default function Home({ hotels, cities, search }: Props) {
                                     <div className="flex items-center justify-between pt-2 text-sm">
                                         <span className="flex items-center gap-1 text-muted-foreground">
                                             <BedDouble className="size-4" />
-                                            {pluralize(
+                                            {tc(
                                                 hotel.rooms_count ?? 0,
-                                                'room',
+                                                ':count room',
+                                                ':count rooms',
                                             )}
                                         </span>
                                         {hotel.min_price !== undefined && (
                                             <span>
-                                                from{' '}
+                                                {t('from')}{' '}
                                                 <strong>
                                                     {formatPrice(
                                                         hotel.min_price,
                                                     )}
                                                 </strong>{' '}
-                                                / night
+                                                {t('/ night')}
                                             </span>
                                         )}
                                     </div>

@@ -3,6 +3,8 @@
 namespace App\Http\Middleware;
 
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\App;
+use Inertia\Inertia;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -42,6 +44,25 @@ class HandleInertiaRequests extends Middleware
                 'user' => $request->user(),
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
+            'locale' => App::getLocale(),
+            'translations' => Inertia::once(fn () => $this->translations()),
         ];
+    }
+
+    /**
+     * The JSON translations of the current locale. Keys are the English
+     * strings, so English needs no file and falls back to the key.
+     *
+     * @return array<string, string>
+     */
+    protected function translations(): array
+    {
+        $locale = App::getLocale();
+
+        if ($locale === 'en') {
+            return [];
+        }
+
+        return app('translator')->getLoader()->load($locale, '*', '*');
     }
 }

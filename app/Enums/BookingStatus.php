@@ -10,8 +10,8 @@ enum BookingStatus: string
     public function label(): string
     {
         return match ($this) {
-            self::Confirmed => 'Confirmed',
-            self::Cancelled => 'Cancelled',
+            self::Confirmed => __('Confirmed'),
+            self::Cancelled => __('Cancelled'),
         };
     }
 }

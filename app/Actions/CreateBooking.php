@@ -24,7 +24,7 @@ class CreateBooking
     {
         if ($details['guests'] > $roomType->capacity) {
             throw ValidationException::withMessages([
-                'guests' => "This room sleeps {$roomType->capacity} guests at most.",
+                'guests' => __('This room sleeps :count guests at most.', ['count' => $roomType->capacity]),
             ]);
         }
 
@@ -37,7 +37,7 @@ class CreateBooking
 
             if ($room === null) {
                 throw ValidationException::withMessages([
-                    'room_type_id' => 'Sorry, this room is no longer available for these dates.',
+                    'room_type_id' => __('Sorry, this room is no longer available for these dates.'),
                 ]);
             }
 
@@ -66,7 +66,7 @@ class CreateBooking
         });
 
         Notification::route('mail', [$booking->guest_email => $booking->guest_name])
-            ->notify(new BookingConfirmed($booking));
+            ->notify((new BookingConfirmed($booking))->locale(app()->getLocale()));
 
         return $booking;
     }

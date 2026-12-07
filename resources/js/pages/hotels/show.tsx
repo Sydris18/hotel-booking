@@ -2,7 +2,8 @@ import { Head, Link } from '@inertiajs/react';
 import { ArrowLeft, MapPin, Users } from 'lucide-react';
 import SearchForm from '@/components/search-form';
 import { Button } from '@/components/ui/button';
-import { formatDate, formatPrice, pluralize } from '@/lib/format';
+import { formatDate, formatPrice } from '@/lib/format';
+import { t, tc } from '@/lib/i18n';
 import { home } from '@/routes';
 import { create } from '@/routes/bookings';
 import { show } from '@/routes/hotels';
@@ -25,7 +26,7 @@ export default function ShowHotel({ hotel, search, nights, offers }: Props) {
                 className="mb-6 inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
             >
                 <ArrowLeft className="size-4" />
-                All hotels
+                {t('All hotels')}
             </Link>
 
             <header className="mb-8 space-y-2">
@@ -47,18 +48,23 @@ export default function ShowHotel({ hotel, search, nights, offers }: Props) {
             />
 
             <section className="mt-8">
-                <h2 className="mb-1 text-lg font-medium">Available rooms</h2>
+                <h2 className="mb-1 text-lg font-medium">
+                    {t('Available rooms')}
+                </h2>
                 <p className="mb-4 text-sm text-muted-foreground">
                     {formatDate(search.check_in)} &rarr;{' '}
                     {formatDate(search.check_out)} &middot;{' '}
-                    {pluralize(nights, 'night')} &middot;{' '}
-                    {pluralize(search.guests, 'guest')}
+                    {tc(nights, ':count night', ':count nights')} &middot;{' '}
+                    {tc(search.guests, ':count guest', ':count guests')}
                 </p>
 
                 {offers.length === 0 && (
                     <p className="rounded-xl border border-dashed p-6 text-center text-muted-foreground">
-                        No room in this hotel can host{' '}
-                        {pluralize(search.guests, 'guest')}.
+                        {tc(
+                            search.guests,
+                            'No room in this hotel can host :count guest.',
+                            'No room in this hotel can host :count guests.',
+                        )}
                     </p>
                 )}
 
@@ -75,7 +81,11 @@ export default function ShowHotel({ hotel, search, nights, offers }: Props) {
                                 </p>
                                 <p className="flex items-center gap-1 text-sm text-muted-foreground">
                                     <Users className="size-4" />
-                                    Up to {pluralize(offer.capacity, 'guest')}
+                                    {tc(
+                                        offer.capacity,
+                                        'Up to :count guest',
+                                        'Up to :count guests',
+                                    )}
                                 </p>
                             </div>
 
@@ -85,13 +95,20 @@ export default function ShowHotel({ hotel, search, nights, offers }: Props) {
                                         {formatPrice(offer.total)}
                                     </p>
                                     <p className="text-xs text-muted-foreground">
-                                        total for {pluralize(nights, 'night')}
+                                        {tc(
+                                            nights,
+                                            'total for :count night',
+                                            'total for :count nights',
+                                        )}
                                     </p>
                                     {offer.available_rooms > 0 &&
                                         offer.available_rooms <= 2 && (
                                             <p className="text-xs font-medium text-amber-600">
-                                                Only {offer.available_rooms}{' '}
-                                                left
+                                                {tc(
+                                                    offer.available_rooms,
+                                                    'Only :count room left',
+                                                    'Only :count rooms left',
+                                                )}
                                             </p>
                                         )}
                                 </div>
@@ -109,12 +126,12 @@ export default function ShowHotel({ hotel, search, nights, offers }: Props) {
                                                 },
                                             })}
                                         >
-                                            Book
+                                            {t('Book')}
                                         </Link>
                                     </Button>
                                 ) : (
                                     <Button disabled variant="outline">
-                                        Sold out
+                                        {t('Sold out')}
                                     </Button>
                                 )}
                             </div>

@@ -1,10 +1,10 @@
-const currency = new Intl.NumberFormat('en-IE', {
-    style: 'currency',
-    currency: 'EUR',
-});
+import { intlLocale } from '@/lib/i18n';
 
 export function formatPrice(cents: number): string {
-    return currency.format(cents / 100);
+    return new Intl.NumberFormat(intlLocale(), {
+        style: 'currency',
+        currency: 'EUR',
+    }).format(cents / 100);
 }
 
 /**
@@ -26,7 +26,7 @@ export function formatDate(
         year: 'numeric',
     },
 ): string {
-    return parseDate(date).toLocaleDateString('en-GB', {
+    return parseDate(date).toLocaleDateString(intlLocale(), {
         ...options,
         timeZone: 'UTC',
     });
@@ -43,8 +43,4 @@ export function addDays(date: string, days: number): string {
     result.setUTCDate(result.getUTCDate() + days);
 
     return result.toISOString().slice(0, 10);
-}
-
-export function pluralize(count: number, word: string): string {
-    return `${count} ${word}${count === 1 ? '' : 's'}`;
 }

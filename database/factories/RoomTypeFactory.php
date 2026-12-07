@@ -20,7 +20,7 @@ class RoomTypeFactory extends Factory
     {
         return [
             'hotel_id' => Hotel::factory(),
-            'name' => fake()->randomElement(['Standard Double', 'Superior Double', 'Twin Room', 'Junior Suite']),
+            'name' => fake()->randomElement(['Double Standard', 'Double Supérieure', 'Chambre Twin', 'Suite Junior']),
             'capacity' => 2,
             'base_price' => 12000,
             'description' => fake()->sentence(),
