@@ -1,28 +1,137 @@
-import { Head } from '@inertiajs/react';
-import { PlaceholderPattern } from '@/components/ui/placeholder-pattern';
+import { Head, Link } from '@inertiajs/react';
+import { formatDate, formatPrice } from '@/lib/format';
 import { dashboard } from '@/routes';
+import { show } from '@/routes/bookings';
+import type { Booking } from '@/types';
 
-export default function Dashboard() {
+type Props = {
+    stats: {
+        arrivals: number;
+        departures: number;
+        occupied: number;
+        rooms: number;
+        occupancy: number;
+        revenue_next_30_days: number;
+    };
+    upcomingArrivals: Booking[];
+};
+
+export default function Dashboard({ stats, upcomingArrivals }: Props) {
     return (
         <>
             <Head title="Dashboard" />
-            <div className="flex h-full flex-1 flex-col gap-4 overflow-x-auto rounded-xl p-4">
-                <div className="grid auto-rows-min gap-4 md:grid-cols-3">
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
-                    <div className="relative aspect-video overflow-hidden rounded-xl border border-sidebar-border/70 dark:border-sidebar-border">
-                        <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                    </div>
+
+            <div className="flex flex-1 flex-col gap-6 p-4">
+                <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+                    <StatCard label="Arrivals today" value={stats.arrivals} />
+                    <StatCard
+                        label="Departures today"
+                        value={stats.departures}
+                    />
+                    <StatCard
+                        label="Occupancy tonight"
+                        value={`${stats.occupancy}%`}
+                        hint={`${stats.occupied} of ${stats.rooms} rooms`}
+                    />
+                    <StatCard
+                        label="Revenue, next 30 days"
+                        value={formatPrice(stats.revenue_next_30_days)}
+                        hint="confirmed bookings only"
+                    />
                 </div>
-                <div className="relative min-h-[100vh] flex-1 overflow-hidden rounded-xl border border-sidebar-border/70 md:min-h-min dark:border-sidebar-border">
-                    <PlaceholderPattern className="absolute inset-0 size-full stroke-neutral-900/20 dark:stroke-neutral-100/20" />
-                </div>
+
+                <section className="rounded-xl border">
+                    <h2 className="border-b px-4 py-3 font-medium">
+                        Arrivals in the next 7 days
+                    </h2>
+                    {upcomingArrivals.length === 0 ? (
+                        <p className="p-4 text-sm text-muted-foreground">
+                            No arrival planned.
+                        </p>
+                    ) : (
+                        <div className="overflow-x-auto">
+                            <table className="w-full text-sm">
+                                <thead className="text-left text-muted-foreground">
+                                    <tr className="border-b">
+                                        <th className="px-4 py-2 font-medium">
+                                            Arrival
+                                        </th>
+                                        <th className="px-4 py-2 font-medium">
+                                            Guest
+                                        </th>
+                                        <th className="px-4 py-2 font-medium">
+                                            Hotel
+                                        </th>
+                                        <th className="px-4 py-2 font-medium">
+                                            Room
+                                        </th>
+                                        <th className="px-4 py-2 font-medium">
+                                            Nights
+                                        </th>
+                                        <th className="px-4 py-2 font-medium">
+                                            Reference
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    {upcomingArrivals.map((booking) => (
+                                        <tr
+                                            key={booking.reference}
+                                            className="border-b last:border-0"
+                                        >
+                                            <td className="px-4 py-2">
+                                                {formatDate(booking.check_in)}
+                                            </td>
+                                            <td className="px-4 py-2">
+                                                {booking.guest_name}
+                                            </td>
+                                            <td className="px-4 py-2">
+                                                {booking.hotel?.name}
+                                            </td>
+                                            <td className="px-4 py-2">
+                                                {booking.room} &middot;{' '}
+                                                {booking.room_type}
+                                            </td>
+                                            <td className="px-4 py-2">
+                                                {booking.nights}
+                                            </td>
+                                            <td className="px-4 py-2">
+                                                <Link
+                                                    href={show(
+                                                        booking.reference,
+                                                    )}
+                                                    className="underline-offset-4 hover:underline"
+                                                >
+                                                    {booking.reference}
+                                                </Link>
+                                            </td>
+                                        </tr>
+                                    ))}
+                                </tbody>
+                            </table>
+                        </div>
+                    )}
+                </section>
             </div>
         </>
+    );
+}
+
+function StatCard({
+    label,
+    value,
+    hint,
+}: {
+    label: string;
+    value: string | number;
+    hint?: string;
+}) {
+    return (
+        <div className="rounded-xl border p-4">
+            <p className="text-sm text-muted-foreground">{label}</p>
+            <p className="mt-1 text-2xl font-semibold">{value}</p>
+            {hint && <p className="text-xs text-muted-foreground">{hint}</p>}
+        </div>
     );
 }
 
